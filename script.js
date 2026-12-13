@@ -3340,6 +3340,9 @@ async function updateNowPlaying() {
         const data = await response.json();
        console.log("Spotify adatok:", data);
        console.log("Előadói profil:", data.artistProfile);
+       console.log("Teljes Spotify válasz:", data);
+       console.log("Artist profile:", data.artistProfile);
+       console.log("Artist bio:", data.artistProfile?.bio);
 
         if (!data.isPlaying || !data.title) {
            container.dataset.spotifyState = "idle";
