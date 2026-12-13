@@ -2023,9 +2023,7 @@ function getLocale() {
 
         hu: "hu-HU",
         en: "en-GB",
-        de: "de-DE",
         sv: "sv-SE",
-        nl: "nl-NL"
 
     }[
         currentLanguage
@@ -2090,7 +2088,7 @@ function updateClock() {
         Intl.DateTimeFormat()
             .resolvedOptions()
             .timeZone ||
-        "Europe/Budapest";
+        "Europe (Budapest)";
 
 
     if (timezoneElement) {
@@ -2668,9 +2666,7 @@ function getCurrentLocationText() {
 
         hu: "Aktuális hely",
         en: "Current location",
-        de: "Aktueller Standort",
         sv: "Aktuell plats",
-        da: "Aktuel placering"
 
     };
 
