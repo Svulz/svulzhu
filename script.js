@@ -3491,8 +3491,8 @@ async function updateNowPlaying() {
 
             // A hivatalos Spotify API nem ad életrajzot.
             // Csak ténylegesen rendelkezésre álló szöveget mutatunk.
-           bio.textContent = profile.bio || "Ez egy tesztelőadói leírás.";
-           bio.hidden = false;
+           bio.textContent = profile.bio || "";
+           bio.hidden = !profile.bio;
 
             artistCard.hidden = false;
         } else if (artistCard) {
