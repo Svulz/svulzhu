@@ -3338,6 +3338,8 @@ async function updateNowPlaying() {
         }
 
         const data = await response.json();
+       console.log("Spotify adatok:", data);
+       console.log("Előadói profil:", data.artistProfile);
 
         if (!data.isPlaying || !data.title) {
            container.dataset.spotifyState = "idle";
@@ -3379,35 +3381,73 @@ async function updateNowPlaying() {
         container.dataset.spotifyState = "playing";
         container.replaceChildren(row);
 
-        // Az előadó adatlapja
-        const profile = data.artistProfile;
-        if (artistCard && profile && profile.name) {
-           const profileImage =
+      // Az előadó adatlapja
+      const profile = data.artistProfile;
+
+      if (artistCard && profile && profile.name) {
+          const profileImage =
               document.getElementById("artistProfileImage");
-           const profileName =
+
+          const profileName =
               document.getElementById("artistProfileName");
-           const bio =
+
+          const bio =
               document.getElementById("artistBio");
-           profileName.textContent = profile.name;
-           if (profile.image) {
-              profileImage.src = profile.image;
-              profileImage.alt = profile.name;
-              
-              artistCard.style.setProperty(
-                 "--artist-background",
-                 `url("${profile.image}")`
-              );
-           } else {
-              profileImage.removeAttribute("src");
-              artistCard.style.removeProperty("--artist-background");
-           }
-           bio.textContent = profile.bio || "";
-           bio.hidden = !profile.bio;
-           
-           artistCard.hidden = false;
-        } else if (artistCard) {
-           artistCard.hidden = true;
-        }
+
+          const profileLink =
+              document.getElementById("artistProfileLink");
+
+          if (profileName) {
+              profileName.textContent = profile.name;
+          }
+
+          if (profileImage) {
+              profileImage.alt = getTranslation("spotify.artistImage");
+
+              if (profile.image) {
+                  profileImage.src = profile.image;
+                  profileImage.hidden = false;
+
+                  artistCard.style.setProperty(
+                      "--artist-background",
+                      `url("${profile.image}")`
+                  );
+              } else {
+                  profileImage.removeAttribute("src");
+                  profileImage.hidden = true;
+
+                  artistCard.style.removeProperty(
+                      "--artist-background"
+                  );
+              }
+          }
+
+          if (bio) {
+              bio.textContent = profile.bio || "";
+              bio.hidden = !profile.bio;
+          }
+
+          if (profileLink) {
+              if (profile.url) {
+                  profileLink.href = profile.url;
+                  profileLink.hidden = false;
+                  profileLink.setAttribute(
+                      "aria-label",
+                      getTranslation("spotify.profileLink")
+                  );
+                  profileLink.title =
+                      getTranslation("spotify.profileLink");
+              } else {
+                  profileLink.hidden = true;
+              }
+          }
+
+          artistCard.hidden = false;
+
+      } else if (artistCard) {
+          artistCard.hidden = true;
+      }
+
 
         if (
             artistCard &&
