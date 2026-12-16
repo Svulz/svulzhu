@@ -27,7 +27,7 @@ const translations = {
 
         hero: {
             eyebrow: "Weboldal",
-            description: "Adattudós      |      Készségek: Python  SQL  Pandas  NumPy  Scikit-learn  Pytorch  Git"
+            description: "MLOps-mérnök      |      Készségek: Python  Git  Docker  MLflow  Scikit-learn  AWS"
                                        
         },
 
@@ -210,7 +210,7 @@ const translations = {
 
         hero: {
             eyebrow: "Website",
-            description: "Data Scientist      |      Skills: Python  SQL  Pandas  NumPy  Scikit-learn  Pytorch  Git"
+            description: "MLOps Engineer      |      Skills: Python  Git  Docker  MLflow  Scikit-learn  AWS"
         },
 
         status: {
@@ -391,7 +391,7 @@ const translations = {
 
         hero: {
             eyebrow: "Webbplats",
-            description: "Dataforskare      |      Färdigheter: Python  SQL  Pandas  NumPy  Scikit-learn  Pytorch  Git"
+            description: "MLOps-ingenjör      |      Färdigheter: Python  Git  Docker  MLflow  Scikit-learn  AWS"
         },
 
         status: {
