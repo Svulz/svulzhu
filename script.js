@@ -27,7 +27,7 @@ const translations = {
 
         hero: {
             eyebrow: "Weboldal",
-            description: "MLOps-mérnök      |      Készségek: Python  Git  Docker  MLflow  Scikit-learn  AWS"
+            description: "MI mérnök      |      Készségek: TypeScript  WebRTC  AudioWorklet  WebGPU  ONNX Runtime"
                                        
         },
 
@@ -210,7 +210,7 @@ const translations = {
 
         hero: {
             eyebrow: "Website",
-            description: "MLOps Engineer      |      Skills: Python  Git  Docker  MLflow  Scikit-learn  AWS"
+            description: "AI Engineer      |      Skills:  TypeScript  WebRTC  AudioWorklet  WebGPU  ONNX Runtime"
         },
 
         status: {
@@ -391,7 +391,7 @@ const translations = {
 
         hero: {
             eyebrow: "Webbplats",
-            description: "MLOps-ingenjör      |      Färdigheter: Python  Git  Docker  MLflow  Scikit-learn  AWS"
+            description: "AI-ingenjör      |      Färdigheter:  TypeScript  WebRTC  AudioWorklet  WebGPU  ONNX Runtime"
         },
 
         status: {
